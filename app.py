@@ -24,6 +24,8 @@ url=os.getenv('FRONT_URL')
 
 app.mount("/uploads/Resumes", StaticFiles(directory='uploads/Resumes'), name="uploads/Resumes")
 
+app.mount("/uploads/Photos", StaticFiles(directory='uploads/Photos'), name="uploads/Photos")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -253,13 +255,24 @@ def user_data(Email:mail,req:Request,db:Session=Depends(get_db)):
 
 @app.post('/data')
 def data(req:Request,db:Session=Depends(get_db)):
-    result=db.execute(text('Select UserName,Phone,Father_Name,Address,Profession from Register where Email=:email'),{'email':req.session.get("email")}).mappings().all()
+    result=db.execute(text('Select UserName,Phone,Father_Name,Address,Profession,Expected_Salary,Apply_for_Post from Register where Email=:email'),{'email':req.session.get("email")}).mappings().all()
     db.commit()
     if  len(result)==0:
         raise HTTPException(status_code=532,detail="No data found")
     print(result)
     dat=[dict(row) for row in result]
     return {'message':dat}
+
+@app.post('/file')
+def file(req:Request,db:Session=Depends(get_db)):
+    email= req.session.get('email')
+    photo = db.execute(
+    text("SELECT Photo FROM User_Files WHERE Email = :email"),
+    {"email": email}
+).fetchone() 
+    print(photo[0])
+    return {'message':photo[0]}
+
 
 @app.put('/update-profile')
 async def update_profile(  req:Request,
@@ -270,8 +283,8 @@ async def update_profile(  req:Request,
                          Profession: str = Form(...),
                          Resume:UploadFile=File(None),
                          Photo:UploadFile=File(None),
-                         Salary:str=Form(...),
-                         Post:str=Form(...),
+                         Expected_Salary:str=Form(...),
+                         Apply_for_Post:str=Form(...),
                          db:Session=Depends(get_db)):
 
     resume_path=''
@@ -323,20 +336,20 @@ async def update_profile(  req:Request,
         except Exception as e:
                     db.rollback()
                     raise HTTPException(details=e)
-        try:
-           db.execute(text('update Register set UserName=:username,Address=:address,Expected_Salary=:s,Apply_for_Post=:a,Profession=:pro,Father_Name=:fat,Phone=:p where Email=:email'),
+    try:
+        db.execute(text('update Register set UserName=:username,Address=:address,Expected_Salary=:s,Apply_for_Post=:a,Profession=:pro,Father_Name=:fat,Phone=:p where Email=:email'),
                {'username':UserName,
                 'address':Address,
                 'pro':Profession,
                 'fat':Father_Name,
                 'p':Phone,
-                'a':Post,
-                's':Salary,
+                'a':Apply_for_Post,
+                's':Expected_Salary,
                 'email':email})
-           db.commit()
-        except Exception as e:
-             db.rollback()
-             raise HTTPException(details=e)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(details=e)
 
     return {'message':'Profile updated!'}
 
@@ -372,8 +385,7 @@ def create(req:Request,db:Session=Depends(get_db)):
     }
 
 @app.post('/verify-payment')
-async def verify(details:Payment,req:Request,db:Session=Depends(get_db)):
-    
+async def verify(details:Payment,req:Request,db:Session=Depends(get_db)): 
     try:
         client.utility.verify_payment_signature({
          'razorpay_order_id': details.razorpay_order_id,
@@ -447,9 +459,9 @@ async def verify(details:Payment,req:Request,db:Session=Depends(get_db)):
 
     return {'message':'Payment is Done'}
 
+
 @app.get('/check-session')
 def check(req:Request):
-    print(req.session)
     if  req.session.get('email') is None:
        return {'logged_in':False,'email':'','role':''}
     else:

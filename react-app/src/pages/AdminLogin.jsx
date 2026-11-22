@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import {useNavigate} from 'react-router-dom'
 
 function AdminLogin() {
   const [Email, setEmail] = useState("");
@@ -8,15 +8,17 @@ function AdminLogin() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage("");
-   const apiUrl = import.meta.env.VITE_API_URL
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     try {
       const response = await fetch(`${apiUrl}/admin/login`, {
         method: "POST",
-        credentials:'include',
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -36,7 +38,7 @@ function AdminLogin() {
       console.log(data);
       setEmail("");
       setPassword("");
-      navigate('/AdminPanel');
+      navigate("/AdminPanel");
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -45,14 +47,26 @@ function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6">
       <form
         onSubmit={handleLogin}
-        className="bg-white p-8 rounded-xl shadow-md w-96"
+        className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
       >
-        <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
+        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/30">
+          <span className="text-3xl">🛡️</span>
+        </div>
 
-        <label className="block mb-2 font-medium">Admin Email</label>
+        <h1 className="text-2xl font-bold mb-2 text-center text-white">
+          Admin Login
+        </h1>
+
+        <p className="text-gray-400 text-sm text-center mb-8">
+          Sign in to access the administration panel
+        </p>
+
+        <label className="block mb-2 text-sm font-medium text-gray-300">
+          Admin Email
+        </label>
 
         <input
           type="email"
@@ -60,10 +74,12 @@ function AdminLogin() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="w-full border p-3 rounded-lg mb-4"
+          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
-        <label className="block mb-2 font-medium">Admin Password</label>
+        <label className="block mb-2 text-sm font-medium text-gray-300">
+          Admin Password
+        </label>
 
         <input
           type="password"
@@ -71,18 +87,24 @@ function AdminLogin() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
           required
-          className="w-full border p-3 rounded-lg mb-4"
+          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-blue-600 text-white p-3 rounded-xl font-semibold hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-lg shadow-blue-900/30"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
 
-        {message && <p className="mt-4 text-center text-sm">{message}</p>}
+        {message && (
+          <p className="mt-5 text-center text-sm text-blue-300">{message}</p>
+        )}
+
+        <p className="mt-8 text-center text-xs text-gray-500">
+          Secure Administration Access
+        </p>
       </form>
     </div>
   );

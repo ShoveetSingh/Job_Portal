@@ -19,13 +19,13 @@ function VerifyEmail() {
       try {
         const response = await fetch("http://localhost:8000/verify-email", {
           method: "POST",
-          credentials:'include',
+          credentials: "include",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            token: token
-          })
+            token: token,
+          }),
         });
 
         const data = await response.json();
@@ -35,7 +35,6 @@ function VerifyEmail() {
         }
 
         setMessage(data.message || "Email verified successfully!");
-
       } catch (error) {
         setMessage(error.message);
       } finally {
@@ -47,29 +46,31 @@ function VerifyEmail() {
   }, [token]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6">
+      <div className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl text-center max-w-md w-full">
+        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/30">
+          {loading ? (
+            <span className="text-3xl">⏳</span>
+          ) : (
+            <span className="text-3xl">✉️</span>
+          )}
+        </div>
 
-      <div className="bg-white p-8 rounded-xl shadow-lg text-center max-w-md w-full">
-
-        <h2 className="text-2xl font-bold mb-4">
+        <h2 className="text-2xl font-bold text-white mb-4">
           Email Verification
         </h2>
 
-        <p className="text-gray-700">
-          {message}
-        </p>
+        <p className="text-gray-300 leading-relaxed">{message}</p>
 
         {loading && (
-          <div className="mt-4 text-blue-600">
-            Please wait...
+          <div className="mt-6 flex items-center justify-center gap-3 text-blue-300">
+            <div className="w-5 h-5 border-2 border-blue-300/30 border-t-blue-400 rounded-full animate-spin"></div>
+            <span className="text-sm font-medium">Please wait...</span>
           </div>
         )}
-
       </div>
-
     </div>
   );
 }
 
 export default VerifyEmail;
-

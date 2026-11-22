@@ -8,7 +8,6 @@ function Register() {
 
   const apiUrl = import.meta.env.VITE_API_URL;
 
-
   const handleRegister = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -44,14 +43,26 @@ function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="w-full flex items-center justify-center py-8">
       <form
         onSubmit={handleRegister}
-        className="bg-white p-8 rounded-xl shadow-md w-96"
+        className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
       >
-        <h1 className="text-2xl font-bold mb-6 text-center">Create Account</h1>
+        <div className="text-center mb-8">
+          <div className="w-14 h-14 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">✨</span>
+          </div>
 
-        <label className="block mb-2 font-medium">Email</label>
+          <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
+
+          <p className="text-gray-400 text-sm">
+            Join CareerConnect and discover new opportunities
+          </p>
+        </div>
+
+        <label className="block mb-2 text-gray-200 font-medium text-sm">
+          Email Address
+        </label>
 
         <input
           type="email"
@@ -59,29 +70,37 @@ function Register() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="w-full border p-3 rounded-lg mb-4"
+          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
-        <label className="block mb-2 font-medium">Password</label>
+        <label className="block mb-2 text-gray-200 font-medium text-sm">
+          Password
+        </label>
 
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password"
+          placeholder="Create a password"
           required
-          className="w-full border p-3 rounded-lg mb-4"
+          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-blue-600 text-white font-semibold p-3.5 rounded-xl hover:bg-blue-500 active:scale-[0.98] transition duration-300 shadow-lg shadow-blue-600/20 disabled:opacity-50"
         >
           {loading ? "Registering..." : "Register"}
         </button>
 
-        {message && <p className="mt-4 text-center text-sm">{message}</p>}
+        {message && (
+          <p className="mt-5 text-center text-sm text-blue-300">{message}</p>
+        )}
+
+        <p className="text-center text-gray-500 text-xs mt-8">
+          CareerConnect · Your future starts here
+        </p>
       </form>
     </div>
   );

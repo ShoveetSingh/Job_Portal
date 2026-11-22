@@ -13,6 +13,7 @@ import Logout from './pages/Logout.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
 import Update from './pages/Update.jsx'
 import Payment from './pages/Payment.jsx'
+import Profile from './components/Profile.jsx'
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -30,6 +31,7 @@ createRoot(document.getElementById("root")).render(
         <Route path='/AdminPanel' element={<AdminPanel/>}/>
         <Route path='/UpdateProfile' element={<Update/>}/>
         <Route path='/payment' element={<Payment/>}/>
+        <Route path='/profile' element={<Profile/>}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>

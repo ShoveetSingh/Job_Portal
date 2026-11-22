@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import Profile from "../components/Profile";
+
 function Update() {
   const [form, setForm] = useState({
     UserName: "",
@@ -9,20 +11,22 @@ function Update() {
     Profession: "",
     Resume: null,
     Photo: null,
-    Salary:"",
-    Post:'',
+    Expected_Salary: "",
+    Apply_for_Post: "",
   });
+
   const apiUrl = import.meta.env.VITE_API_URL;
-  const nav=useNavigate();
+  const nav = useNavigate();
 
   useEffect(() => {
     async function getData() {
-      const session = await fetch(`${apiUrl}/check-session`,{
+      const session = await fetch(`${apiUrl}/check-session`, {
         credentials: "include",
       });
 
       const check = await session.json();
       console.log(check);
+
       if (check.logged_in) {
         const res = await fetch(`${apiUrl}/data`, {
           method: "POST",
@@ -31,7 +35,9 @@ function Update() {
             "Content-Type": "application/json",
           },
         });
+
         const data = await res.json();
+
         setForm({
           UserName: data.message[0].UserName || "",
           Phone: data.message[0].Phone || 0,
@@ -40,12 +46,10 @@ function Update() {
           Profession: data.message[0].Profession || "",
           Resume: null,
           photo: null,
-          Salary:data.message[0].Salary||'',
-          Post:data.message[0].Post||'',
+          Expected_Salary: data.message[0].Expected_Salary || "",
+          Apply_for_Post: data.message[0].Apply_for_Post || "",
         });
-      }
-      else
-        nav('/Login');
+      } else nav("/Login");
     }
 
     getData();
@@ -66,52 +70,61 @@ function Update() {
     Object.entries(form).forEach(([key, value]) => {
       if (value !== null) data.append(key, value);
     });
-    
-     const response = await fetch(`${apiUrl}/check-payment`, {
-       method: "POST",
-       credentials: "include",
-     });
 
-     const paid = await response.json();
-     console.log(paid.message);
-     if (paid.message==true){
-
-    const res = await fetch(`${apiUrl}/update-profile`, {
-      method: "PUT",
+    const response = await fetch(`${apiUrl}/check-payment`, {
+      method: "POST",
       credentials: "include",
-      body: data,
     });
-      
-    
-    const result = await res.json();
 
-    console.log(result);
-}
-else
-     window.open("/payment", "_blank", "noopener,noreferrer");
+    const paid = await response.json();
+    console.log(paid.message);
+
+    if (paid.message == true) {
+      const res = await fetch(`${apiUrl}/update-profile`, {
+        method: "PUT",
+        credentials: "include",
+        body: data,
+      });
+
+      const result = await res.json();
+
+      console.log(result);
+      if(result.message)
+        window.location.reload()
+    } else window.open("/payment", "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 px-4 py-10">
-      <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+    <div>
+    <Profile/>
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-12">
+      <div className="max-w-3xl mx-auto bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/15 overflow-hidden">
         {/* Header */}
-        <div className="bg-gray-800 px-8 py-7">
-          <h1 className="text-2xl font-bold text-white">Update Profile</h1>
-          <p className="text-gray-300 text-sm mt-2">
-            Keep your candidate information up to date.
-          </p>
+        <div className="bg-blue-600/20 border-b border-white/10 px-8 py-8">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 bg-blue-500/20 border border-blue-400/30 rounded-2xl flex items-center justify-center">
+              <span className="text-3xl">👤</span>
+            </div>
+
+            <div>
+              <h1 className="text-3xl font-bold text-white">Update Profile</h1>
+              <p className="text-blue-200 text-sm mt-2">
+                Keep your candidate information up to date.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="p-6 md:p-10 space-y-8">
           {/* Personal Information */}
           <div>
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-              Personal Information
+            <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+              <span>📋</span> Personal Information
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Username
                 </label>
                 <input
@@ -121,12 +134,12 @@ else
                   value={form.UserName}
                   onChange={handleChange}
                   placeholder="Enter username"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Phone Number
                 </label>
                 <input
@@ -136,12 +149,12 @@ else
                   value={form.Phone}
                   onChange={handleChange}
                   placeholder="Enter phone number"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Father's Name
                 </label>
                 <input
@@ -151,12 +164,12 @@ else
                   value={form.Father_Name}
                   onChange={handleChange}
                   placeholder="Enter father's name"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Address
                 </label>
                 <textarea
@@ -166,12 +179,12 @@ else
                   onChange={handleChange}
                   placeholder="Enter your full address"
                   rows="3"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition resize-none"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Profession
                 </label>
                 <input
@@ -181,80 +194,86 @@ else
                   value={form.Profession}
                   onChange={handleChange}
                   placeholder="Enter your profession"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
+
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Expected Salary
                 </label>
                 <input
                   type="text"
                   required
-                  name="Salary"
-                  value={form.Salary}
+                  name="Expected_Salary"
+                  value={form.Expected_Salary}
                   onChange={handleChange}
                   placeholder="e.g. 10LPA"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
+
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Applying for post
                 </label>
                 <input
                   type="text"
                   required
-                  name="Post"
-                  value={form.Post}
+                  name="Apply_for_Post"
+                  value={form.Apply_for_Post}
                   onChange={handleChange}
                   placeholder="Software Engineer."
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
             </div>
           </div>
 
-          <div className="border-t border-gray-200"></div>
+          <div className="border-t border-white/15"></div>
 
           {/* Documents */}
           <div>
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-              Documents & Profile Photo
+            <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+              <span>📁</span> Documents & Profile Photo
             </h2>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Resume (PDF)
                 </label>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-5 hover:border-blue-500 transition bg-gray-50">
+
+                <div className="border-2 border-dashed border-slate-600 rounded-xl p-5 hover:border-blue-400 transition bg-slate-900/50">
                   <input
                     type="file"
                     name="Resume"
                     accept=".pdf,application/pdf"
                     onChange={handleChange}
-                    className="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700 file:font-semibold hover:file:bg-blue-200"
+                    className="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 file:cursor-pointer"
                   />
-                  <p className="text-xs text-gray-400 mt-2">
+
+                  <p className="text-xs text-gray-400 mt-3">
                     Upload your resume in PDF format.
                   </p>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-200 mb-2">
                   Profile Photo
                 </label>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-5 hover:border-blue-500 transition bg-gray-50">
+
+                <div className="border-2 border-dashed border-slate-600 rounded-xl p-5 hover:border-blue-400 transition bg-slate-900/50">
                   <input
                     type="file"
                     name="Photo"
                     accept="image/*"
                     onChange={handleChange}
-                    className="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700 file:font-semibold hover:file:bg-blue-200"
+                    className="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 file:cursor-pointer"
                   />
-                  <p className="text-xs text-gray-400 mt-2">
+
+                  <p className="text-xs text-gray-400 mt-3">
                     Upload JPG, PNG or another supported image format.
                   </p>
                 </div>
@@ -263,16 +282,17 @@ else
           </div>
 
           {/* Submit */}
-          <div className="pt-3">
+          <div className="pt-4">
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md hover:shadow-lg transition duration-200"
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition duration-300"
             >
               Update Profile
             </button>
           </div>
         </form>
       </div>
+    </div>
     </div>
   );
 }
