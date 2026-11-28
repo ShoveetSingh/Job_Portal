@@ -7,6 +7,8 @@ function AdminPanel() {
 
   const [email, SetEmail] = useState("");
   const [user, SetUser] = useState([]);
+  const [result,setResult]=useState([]);
+  const [query,setQuery] = useState('');
 
   useEffect(() => {
     async function user_call() {
@@ -57,11 +59,22 @@ function AdminPanel() {
     call();
   }, []);
 
+
+  useEffect(()=>{
+  function results(){
+    setResult(user.filter((item)=>item.Candidate_ID.toLowerCase().includes(query.toLowerCase().substring(1)) ||
+                                  item.Email.toLowerCase().includes(query.toLowerCase())||
+                                  item.UserName?.toLowerCase().includes(query.toLowerCase())||
+                                  item.Phone===query||
+                                  item.Profession?.includes(query.toLowerCase())));
+  }
+  results();
+  },[query])
+
   return (
     <div className="min-h-screen bg-gray-100 p-6 md:p-10">
       {user && (
         <div className="max-w-full mx-auto">
-          {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold text-gray-800">
@@ -73,7 +86,6 @@ function AdminPanel() {
               </p>
             </div>
 
-            {/* Total Candidates + Logout */}
             <div className="flex flex-col items-end gap-3">
               <div className="bg-white shadow-sm border rounded-xl px-6 py-4">
                 <p className="text-sm text-gray-500">Total Candidates</p>
@@ -91,8 +103,21 @@ function AdminPanel() {
               </Link>
             </div>
           </div>
+          <div className="flex items-center gap-3 mb-4">
+            <label className="text-sm font-semibold text-gray-700">
+              Search:
+            </label>
 
-          {/* Table */}
+            <input
+              placeholder="Search candidates, paid users, etc..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              type="text"
+              className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg 
+               shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 
+               focus:border-blue-500 text-sm"
+            />
+          </div>
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left whitespace-nowrap">
@@ -110,90 +135,177 @@ function AdminPanel() {
                     <th className="px-5 py-4 text-center">Resume</th>
                   </tr>
                 </thead>
-
-                <tbody className="divide-y divide-gray-100">
-                  {user.map((item) => (
-                    <tr
-                      key={item.Candidate_ID}
-                      className="hover:bg-blue-50 transition-colors"
-                    >
-                      <td className="px-5 py-4 font-semibold text-gray-700">
-                        #{item.Candidate_ID}
-                      </td>
-
-                      <td className="px-5 py-4 text-gray-600">{item.Email}</td>
-
-                      <td className="px-5 py-4">
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            item.Email_Verified
-                              ? "bg-green-100 text-green-700"
-                              : "bg-red-100 text-red-700"
-                          }`}
-                        >
-                          {item.Email_Verified ? "Verified" : "Not Verified"}
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-4 font-medium text-gray-800">
-                        {item.UserName}
-                      </td>
-
-                      <td className="px-5 py-4 text-gray-600">{item.Phone}</td>
-
-                      <td className="px-5 py-4 text-gray-600">
-                        {item.Father_Name}
-                      </td>
-
-                      <td className="px-5 py-4 text-gray-600 max-w-xs truncate">
-                        {item.Address}
-                      </td>
-
-                      <td className="px-5 py-4">
-                        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
-                          {item.Profession}
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-4">
-                        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
-                          {item.Paid ? "YES" : "NO"}
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-4 text-center">
-                        {item.Resume ? (
-                          <a
-                            href={`${apiUrl}/${item.Resume}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
-                          >
-                            View Resume
-                          </a>
-                        ) : (
-                          <span className="text-gray-400">Not Uploaded</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-
-                  {user.length === 0 && (
-                    <tr>
-                      <td
-                        colSpan="10"
-                        className="text-center py-12 text-gray-500"
+                {result.length != 0 ? (
+                  <tbody className="divide-y divide-gray-100">
+                    {result.map((item) => (
+                      <tr
+                        key={item.Candidate_ID}
+                        className="hover:bg-blue-50 transition-colors"
                       >
-                        No candidates found.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
+                        <td className="px-5 py-4 font-semibold text-gray-700">
+                          #{item.Candidate_ID}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Email}
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                              item.Email_Verified
+                                ? "bg-green-100 text-green-700"
+                                : "bg-red-100 text-red-700"
+                            }`}
+                          >
+                            {item.Email_Verified ? "Verified" : "Not Verified"}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.UserName}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Phone}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Father_Name}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600 max-w-xs truncate">
+                          {item.Address}
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                            {item.Profession}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                            {item.Paid ? "YES" : "NO"}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4 text-center">
+                          {item.Resume ? (
+                            <a
+                              href={`${apiUrl}/${item.Resume}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+                            >
+                              View Resume
+                            </a>
+                          ) : (
+                            <span className="text-gray-400">Not Uploaded</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+
+                    {user.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan="10"
+                          className="text-center py-12 text-gray-500"
+                        >
+                          No candidates found.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                ) : (
+                  <tbody className="divide-y divide-gray-100">
+                    {user.map((item) => (
+                      <tr
+                        key={item.Candidate_ID}
+                        className="hover:bg-blue-50 transition-colors"
+                      >
+                        <td className="px-5 py-4 font-semibold text-gray-700">
+                          #{item.Candidate_ID}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Email}
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                              item.Email_Verified
+                                ? "bg-green-100 text-green-700"
+                                : "bg-red-100 text-red-700"
+                            }`}
+                          >
+                            {item.Email_Verified ? "Verified" : "Not Verified"}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.UserName}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Phone}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600">
+                          {item.Father_Name}
+                        </td>
+
+                        <td className="px-5 py-4 text-gray-600 max-w-xs truncate">
+                          {item.Address}
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                            {item.Profession}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4">
+                          <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                            {item.Paid ? "YES" : "NO"}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4 text-center">
+                          {item.Resume ? (
+                            <a
+                              href={`${apiUrl}/${item.Resume}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+                            >
+                              View Resume
+                            </a>
+                          ) : (
+                            <span className="text-gray-400">Not Uploaded</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+
+                    {user.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan="10"
+                          className="text-center py-12 text-gray-500"
+                        >
+                          No candidates found.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                )}
               </table>
             </div>
           </div>
 
-          {/* Footer */}
           <p className="text-sm text-gray-400 mt-4 text-right">
             Showing {user.length} candidates
           </p>

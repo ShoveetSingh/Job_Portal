@@ -33,7 +33,7 @@ function Profile() {
           });
 
           const data = await res.json();
-          if (data.message.length>0) {
+          if (data.message) {
             const abc = data.message;
             setPhoto(`${apiUrl}/${abc}`);
           }

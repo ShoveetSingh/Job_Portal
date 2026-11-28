@@ -269,8 +269,8 @@ def file(req:Request,db:Session=Depends(get_db)):
     photo = db.execute(
     text("SELECT Photo FROM User_Files WHERE Email = :email"),
     {"email": email}
-).fetchone() 
-    print(photo[0])
+).fetchone()
+    print(f'pat is {photo[0]}')
     return {'message':photo[0]}
 
 
