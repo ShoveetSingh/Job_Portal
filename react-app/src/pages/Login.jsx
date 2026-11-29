@@ -103,7 +103,7 @@ function Login() {
         )}
 
         <p className="text-center text-gray-500 text-xs mt-8">
-          CareerConnect · Your future starts here
+          jobsamadhan · Your future starts here
         </p>
       </form>
     </div>

@@ -51,7 +51,7 @@ function App() {
 
         <div className="text-center mb-12">
           <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-5">
-            Welcome to <span className="text-blue-400">CareerConnect</span>
+            Welcome to <span className="text-blue-400">jobsamadhan</span>
           </h1>
 
           <p className="text-gray-400 text-lg md:text-xl">

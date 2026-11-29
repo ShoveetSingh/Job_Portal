@@ -250,7 +250,7 @@ def user_data(Email:mail,req:Request,db:Session=Depends(get_db)):
          raise HTTPException(status_code=613,detail='Not in!')
      if Email.Email != req.session.get('email'):
          raise HTTPException(status_code=612,detail="Not admin!")
-     rows=db.execute(text('Select R.Candidate_ID,R.Email,R.Email_Verified,R.UserName,R.Phone,R.Father_Name,R.Address,R.Profession,R.Paid,F.Resume from Register as R left Join User_Files as F on R.Email=F.Email;')).mappings().all()
+     rows=db.execute(text('Select R.Candidate_ID,R.Email,R.Email_Verified,R.UserName,R.Phone,R.Father_Name,R.Address,R.Profession,R.Expected_Salary,R.Apply_for_Post,R.Paid,F.Resume from Register as R left Join User_Files as F on R.Email=F.Email;')).mappings().all()
      return {'data':rows}
 
 @app.post('/data')

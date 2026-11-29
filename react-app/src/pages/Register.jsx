@@ -56,7 +56,7 @@ function Register() {
           <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
 
           <p className="text-gray-400 text-sm">
-            Join CareerConnect and discover new opportunities
+            jobsamadhan and discover new opportunities
           </p>
         </div>
 
@@ -99,7 +99,7 @@ function Register() {
         )}
 
         <p className="text-center text-gray-500 text-xs mt-8">
-          CareerConnect · Your future starts here
+          jobsamadhan · Your future starts here
         </p>
       </form>
     </div>

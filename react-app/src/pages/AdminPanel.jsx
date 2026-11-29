@@ -132,6 +132,8 @@ function AdminPanel() {
                     <th className="px-5 py-4">Address</th>
                     <th className="px-5 py-4">Profession</th>
                     <th className="px-5 py-4">Paid_User</th>
+                    <th className="px-5 py-4">Expected_Salary</th>
+                    <th className="px-5 py-4">Apply_for_Post</th>
                     <th className="px-5 py-4 text-center">Resume</th>
                   </tr>
                 </thead>
@@ -188,6 +190,14 @@ function AdminPanel() {
                           <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
                             {item.Paid ? "YES" : "NO"}
                           </span>
+                        </td>
+
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.Expected_Salary}
+                        </td>
+
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.Apply_for_Post}
                         </td>
 
                         <td className="px-5 py-4 text-center">
@@ -273,6 +283,14 @@ function AdminPanel() {
                           </span>
                         </td>
 
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.Expected_Salary}
+                        </td>
+
+                        <td className="px-5 py-4 font-medium text-gray-800">
+                          {item.Apply_for_Post}
+                        </td>
+
                         <td className="px-5 py-4 text-center">
                           {item.Resume ? (
                             <a
@@ -307,7 +325,7 @@ function AdminPanel() {
           </div>
 
           <p className="text-sm text-gray-400 mt-4 text-right">
-            Showing {user.length} candidates
+            Showing {result.length ? result.length : user.length} candidates
           </p>
         </div>
       )}
