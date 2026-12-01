@@ -12,7 +12,6 @@ function Profile() {
   useEffect(() => {
     async function getProfile() {
       try {
-        // Check candidate session
         const response = await fetch(`${apiUrl}/check-session`, {
           method: "GET",
           credentials: "include",
@@ -22,8 +21,9 @@ function Profile() {
 
         if (session.logged_in) {
           setIsLoggedIn(true);
-           setEmail(session.email);
-          // Fetch candidate details using the session
+          setEmail(session.email);
+          setUsername(session.username || "");
+
           const res = await fetch(`${apiUrl}/file`, {
             method: "POST",
             credentials: "include",
@@ -33,9 +33,9 @@ function Profile() {
           });
 
           const data = await res.json();
+
           if (data.message) {
-            const abc = data.message;
-            setPhoto(`${apiUrl}/${abc}`);
+            setPhoto(`${apiUrl}/${data.message}`);
           }
         } else {
           setIsLoggedIn(false);
@@ -45,6 +45,7 @@ function Profile() {
         setIsLoggedIn(false);
       }
     }
+
     getProfile();
   }, []);
 
@@ -55,28 +56,30 @@ function Profile() {
           {/* Profile Image */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="w-11 h-11 rounded-full overflow-hidden border-2 border-blue-400 hover:border-blue-300 transition"
+            className="w-11 h-11 rounded-full overflow-hidden border-2 border-blue-500 hover:border-blue-700 shadow-md transition"
           >
             <img
-              src={ photo || "/Minimalist Blue Profile Avatar.png"}
-              
-              className="w-11 h-11 rounded-full object-cover border-2 border-blue-400"
+              src={photo || "/Minimalist Blue Profile Avatar.png"}
+              alt="Profile"
+              className="w-full h-full rounded-full object-cover"
             />
           </button>
 
           {/* Username */}
-          <span className="text-white text-sm font-semibold">{username}</span>
+          <span className="text-slate-800 text-sm font-semibold">
+            {username}
+          </span>
 
-          {/* Logout Dropdown */}
+          {/* Dropdown */}
           {isOpen && (
-            <div className="absolute right-0 top-14 w-40 bg-slate-900 border border-white/15 rounded-xl shadow-xl z-50 p-2">
-              <div className="px-3 py-2 text-xs text-gray-400 truncate">
+            <div className="absolute right-0 top-14 w-56 bg-white border border-slate-200 rounded-xl shadow-xl p-2">
+              <div className="px-3 py-2 text-xs text-slate-500 truncate border-b border-slate-100">
                 {email}
               </div>
 
               <a
                 href="/Logout"
-                className="block px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 transition text-sm"
+                className="block px-3 py-2 mt-1 rounded-lg text-red-600 hover:bg-red-50 transition text-sm font-medium"
               >
                 Logout
               </a>
@@ -86,7 +89,7 @@ function Profile() {
       ) : (
         <a
           href="/Login"
-          className="text-blue-400 hover:text-blue-300 font-semibold transition"
+          className="text-blue-700 hover:text-blue-900 font-semibold transition"
         >
           Login
         </a>
