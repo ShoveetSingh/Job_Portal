@@ -145,7 +145,7 @@ async def logout(request:Request,response:Response):
 @app.post('/candidate/login')
 def login(user:Registration,request:Request,db:Session=Depends(get_db)):
    
-    result= db.execute(text('Select Candidate_ID,Email,Password,Email_Verified from Register where email=:email'),
+    result= db.execute(text('Select Candidate_ID,Email,Password,Email_Verified,Job_Status from Register where email=:email'),
                           {'email':user.Email}).all()
     db.commit()
     if len(result)==0:
@@ -154,7 +154,8 @@ def login(user:Registration,request:Request,db:Session=Depends(get_db)):
         raise HTTPException(status_code=419,detail='User Email is not verified before signin!')
     if not verify_password(user.password,result[0][2]):
         raise HTTPException(status_code=407,detail="Passwords do not match!")
-   
+    if result[0][4] == 'PLACED':
+         raise HTTPException(status_code=487,detail='Need to make another account!')
     request.session.clear()
     request.session['user_id']=result[0][0]
     request.session['email']=result[0][1]
@@ -250,7 +251,7 @@ def user_data(Email:mail,req:Request,db:Session=Depends(get_db)):
          raise HTTPException(status_code=613,detail='Not in!')
      if Email.Email != req.session.get('email'):
          raise HTTPException(status_code=612,detail="Not admin!")
-     rows=db.execute(text('Select R.Candidate_ID,R.Email,R.Email_Verified,R.UserName,R.Phone,R.Father_Name,R.Address,R.Profession,R.Expected_Salary,R.Apply_for_Post,R.Paid,F.Resume from Register as R left Join User_Files as F on R.Email=F.Email;')).mappings().all()
+     rows=db.execute(text('Select R.Candidate_ID,R.Email,R.Email_Verified,R.UserName,R.Phone,R.Father_Name,R.Address,R.Profession,R.Expected_Salary,R.Apply_for_Post,R.Paid,F.Resume,R.Job_Status from Register as R left Join User_Files as F on R.Email=F.Email;')).mappings().all()
      return {'data':rows}
 
 @app.post('/data')
@@ -272,7 +273,6 @@ def file(req:Request,db:Session=Depends(get_db)):
 ).fetchone()
     print(f'pat is {photo[0]}')
     return {'message':photo[0]}
-
 
 @app.put('/update-profile')
 async def update_profile(  req:Request,
@@ -458,7 +458,6 @@ async def verify(details:Payment,req:Request,db:Session=Depends(get_db)):
                         )
 
     return {'message':'Payment is Done'}
-
 
 @app.get('/check-session')
 def check(req:Request):
