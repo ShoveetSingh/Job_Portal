@@ -104,7 +104,7 @@ function Update() {
     <div>
       <Profile />
 
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 px-4 py-12">
+      <div className="font-['Plus_Jakarta_Sans']   min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 px-4 py-12">
         <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl shadow-blue-900/5 border border-slate-200 overflow-hidden">
           {/* Header */}
           <div className="bg-blue-50 border-b border-blue-100 px-8 py-8">
@@ -125,7 +125,10 @@ function Update() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-6 md:p-10 space-y-8">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-gradient-to-br from-[#F0F5F2] via-[#E5EEE9] to-[#D5E3DC] border border-[#A3BBAE]/40 p-8 md:p-10 rounded-2xl shadow-2xl shadow-slate-300/30 w-full"
+          >
             {/* Personal Information */}
             <div>
               <h2 className="text-xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
@@ -267,7 +270,7 @@ function Update() {
                       name="Resume"
                       accept=".pdf,application/pdf"
                       onChange={handleChange}
-                      className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-700 file:cursor-pointer"
+                      className="  w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#A67C52]  file:text-white file:font-semibold hover:file:bg-[#8F6843] file:cursor-pointer"
                     />
 
                     <p className="text-xs text-slate-500 mt-3">
@@ -277,7 +280,7 @@ function Update() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                  <label className="  block text-sm font-medium text-slate-700 mb-2">
                     Profile Photo
                   </label>
 
@@ -287,7 +290,7 @@ function Update() {
                       name="Photo"
                       accept="image/*"
                       onChange={handleChange}
-                      className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-700 file:cursor-pointer"
+                      className=" w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#A67C52]  file:text-white file:font-semibold hover:file:bg-[#8F6843] file:cursor-pointer"
                     />
 
                     <p className="text-xs text-slate-500 mt-3">
@@ -302,7 +305,7 @@ function Update() {
             <div className="pt-4">
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition duration-300"
+                className="w-full bg-[#A67C52] hover:bg-[#8F6843] text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition duration-300"
               >
                 Update Profile
               </button>

@@ -50,7 +50,7 @@ function Profile() {
   }, []);
 
   return (
-    <div className="fixed top-5 right-6 z-50 flex items-center gap-3">
+    <div className="font-['Plus_Jakarta_Sans']  fixed top-5 right-6 z-50 flex items-center gap-3">
       {isLoggedIn ? (
         <>
           {/* Profile Image */}
@@ -89,7 +89,7 @@ function Profile() {
       ) : (
         <a
           href="/Login"
-          className="text-blue-700 hover:text-blue-900 font-semibold transition"
+          className="text-[#A67C52] hover:text-blue-900 font-semibold transition"
         >
           Login
         </a>

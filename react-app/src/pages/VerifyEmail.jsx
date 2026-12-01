@@ -46,9 +46,9 @@ function VerifyEmail() {
   }, [token]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6">
-      <div className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl text-center max-w-md w-full">
-        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/30">
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] p-6">
+      <div className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-2xl shadow-2xl shadow-slate-300/40 text-center max-w-md w-full">
+        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-[#F5EBDD] border border-[#D8C3A5]/40">
           {loading ? (
             <span className="text-3xl">⏳</span>
           ) : (
@@ -56,16 +56,16 @@ function VerifyEmail() {
           )}
         </div>
 
-        <h2 className="text-2xl font-bold text-white mb-4">
+        <h2 className="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight">
           Email Verification
         </h2>
 
-        <p className="text-gray-300 leading-relaxed">{message}</p>
+        <p className="text-slate-600 leading-relaxed">{message}</p>
 
         {loading && (
-          <div className="mt-6 flex items-center justify-center gap-3 text-blue-300">
-            <div className="w-5 h-5 border-2 border-blue-300/30 border-t-blue-400 rounded-full animate-spin"></div>
-            <span className="text-sm font-medium">Please wait...</span>
+          <div className="mt-6 flex items-center justify-center gap-3 text-[#A67C52]">
+            <div className="w-5 h-5 border-2 border-[#D8C3A5]/30 border-t-[#A67C52] rounded-full animate-spin"></div>
+            <span className="text-sm font-semibold">Please wait...</span>
           </div>
         )}
       </div>

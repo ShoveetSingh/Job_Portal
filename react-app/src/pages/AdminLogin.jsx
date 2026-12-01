@@ -47,24 +47,24 @@ function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6">
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] p-6">
       <form
         onSubmit={handleLogin}
-        className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
+        className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-2xl shadow-2xl shadow-slate-300/40 w-full max-w-md"
       >
-        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/30">
+        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-[#F5EBDD] border border-[#D8C3A5]/40">
           <span className="text-3xl">🛡️</span>
         </div>
 
-        <h1 className="text-2xl font-bold mb-2 text-center text-white">
+        <h1 className="text-2xl font-extrabold mb-2 text-center text-slate-900 tracking-tight">
           Admin Login
         </h1>
 
-        <p className="text-gray-400 text-sm text-center mb-8">
+        <p className="text-slate-500 text-sm text-center mb-8">
           Sign in to access the administration panel
         </p>
 
-        <label className="block mb-2 text-sm font-medium text-gray-300">
+        <label className="block mb-2 text-sm font-semibold text-slate-700">
           Admin Email
         </label>
 
@@ -74,10 +74,10 @@ function AdminLogin() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full bg-[#F8FAFC] border border-slate-200 text-slate-800 placeholder-slate-400 p-3 rounded-xl mb-5 outline-none focus:border-[#A67C52] focus:ring-4 focus:ring-[#D8C3A5]/20 transition"
         />
 
-        <label className="block mb-2 text-sm font-medium text-gray-300">
+        <label className="block mb-2 text-sm font-semibold text-slate-700">
           Admin Password
         </label>
 
@@ -87,22 +87,22 @@ function AdminLogin() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full bg-[#F8FAFC] border border-slate-200 text-slate-800 placeholder-slate-400 p-3 rounded-xl mb-6 outline-none focus:border-[#A67C52] focus:ring-4 focus:ring-[#D8C3A5]/20 transition"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-xl font-semibold hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-lg shadow-blue-900/30"
+          className="w-full bg-[#A67C52] text-white p-3 rounded-xl font-bold hover:bg-[#8F6843] disabled:opacity-50 disabled:cursor-not-allowed transition shadow-lg shadow-[#A67C52]/20"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
 
         {message && (
-          <p className="mt-5 text-center text-sm text-blue-300">{message}</p>
+          <p className="mt-5 text-center text-sm text-[#A67C52]">{message}</p>
         )}
 
-        <p className="mt-8 text-center text-xs text-gray-500">
+        <p className="mt-8 text-center text-xs text-slate-400 font-medium tracking-wide">
           Secure Administration Access
         </p>
       </form>

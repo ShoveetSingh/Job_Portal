@@ -43,24 +43,24 @@ function Update_password() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center px-5 py-12">
-      <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-8 md:p-10">
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] flex items-center justify-center px-5 py-12">
+      <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-5">
             <span className="text-3xl">🔐</span>
           </div>
 
-          <h2 className="text-3xl font-bold text-white mb-3">
+          <h2 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
             Update Password
           </h2>
 
-          <p className="text-gray-400 text-sm leading-relaxed">
+          <p className="text-slate-500 text-sm leading-relaxed">
             Create a new password to secure your CareerConnect account.
           </p>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <label className="block mb-2 text-sm font-medium text-gray-200">
+          <label className="block mb-2 text-sm font-semibold text-slate-700">
             New Password
           </label>
 
@@ -71,29 +71,31 @@ function Update_password() {
             placeholder="Enter your new password"
             required
             minLength={8}
-            className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 rounded-xl p-3.5 mb-6 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition"
+            className="w-full bg-[#F8FAFC] border border-slate-200 text-slate-800 placeholder-slate-400 rounded-xl p-3.5 mb-6 outline-none focus:ring-4 focus:ring-[#D8C3A5]/20 focus:border-[#A67C52] transition"
           />
 
           <button
             type="submit"
             disabled={loading || !token}
-            className="w-full bg-blue-600 text-white font-semibold py-3.5 rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/20 transition duration-300 disabled:opacity-50"
+            className="w-full bg-[#A67C52] text-white font-bold py-3.5 rounded-xl hover:bg-[#8F6843] shadow-lg shadow-[#A67C52]/20 transition duration-300 disabled:opacity-50"
           >
             {loading ? "Updating..." : "Update Password"}
           </button>
         </form>
 
         {message && (
-          <p className="text-center mt-5 text-sm text-blue-300">{message}</p>
+          <p className="text-center mt-5 text-sm text-[#A67C52] font-medium">
+            {message}
+          </p>
         )}
 
         {!token && (
-          <p className="text-center mt-5 text-red-400 text-sm">
+          <p className="text-center mt-5 text-red-500 text-sm font-medium">
             Invalid or missing reset token.
           </p>
         )}
 
-        <p className="text-center text-gray-500 text-xs mt-8">
+        <p className="text-center text-slate-400 text-xs mt-8">
           CareerConnect · Your future starts here
         </p>
       </div>

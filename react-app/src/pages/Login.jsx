@@ -50,7 +50,7 @@ function Login() {
     <div className="w-full flex items-center justify-center py-8">
       <form
         onSubmit={handleLogin}
-        className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
+        className="bg-gradient-to-br from-[#ffffff] via-[#fff7ed] to-[#ffedd5] border border-orange-900/10 p-8 md:p-10 rounded-2xl shadow-xl w-full max-w-md"
       >
         <div className="text-center mb-8">
           <div className="w-14 h-14 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-4">

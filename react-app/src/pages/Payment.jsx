@@ -50,42 +50,47 @@ function Payment() {
   return (
     <div>
       <Profile />
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-8 md:p-10 text-center">
-          <div className="w-16 h-16 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-6">
+
+      <div className="font-['Plus_Jakarta_Sans'] min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] flex items-center justify-center px-5 py-12">
+        <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10 text-center">
+          <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <span className="text-3xl">💳</span>
           </div>
 
-          <h1 className="text-3xl font-bold text-white mb-3">
+          <h1 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
             Complete Your Payment
           </h1>
 
-          <p className="text-gray-400 text-sm leading-relaxed mb-8">
+          <p className="text-slate-500 text-sm leading-relaxed mb-8">
             Unlock profile updates and resume uploads by completing your
             one-time payment.
           </p>
 
-          <div className="bg-slate-900/60 border border-slate-700 rounded-xl p-6 mb-8">
-            <p className="text-gray-400 text-sm mb-2">One-time Payment</p>
+          <div className="bg-[#FAF7F2] border border-[#D8C3A5]/40 rounded-xl p-6 mb-8">
+            <p className="text-slate-500 text-sm mb-2">One-time Payment</p>
 
-            <h2 className="text-5xl font-extrabold text-white">₹499</h2>
+            <h2 className="text-5xl font-extrabold text-slate-900 tracking-tight">
+              ₹499
+            </h2>
 
-            <p className="text-blue-400 text-xs mt-3">Profile Access</p>
+            <p className="text-[#A67C52] font-semibold text-xs mt-3">
+              Profile Access
+            </p>
           </div>
 
           <button
             onClick={pay}
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-0.5"
+            className="w-full bg-[#A67C52] hover:bg-[#8F6843] text-white font-bold py-4 rounded-xl shadow-lg shadow-[#A67C52]/20 transition duration-300 hover:-translate-y-0.5"
           >
             Proceed to Pay ₹499
           </button>
 
-          <div className="flex items-center justify-center gap-2 mt-6 text-gray-500 text-xs">
+          <div className="flex items-center justify-center gap-2 mt-6 text-slate-400 text-xs">
             <span>🔒</span>
             <p>Secure payment powered by Razorpay</p>
           </div>
 
-          <p className="text-gray-600 text-xs mt-6">
+          <p className="text-slate-400 text-xs mt-6">
             CareerConnect · Your future starts here
           </p>
         </div>

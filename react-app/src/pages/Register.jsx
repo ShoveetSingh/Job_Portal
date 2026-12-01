@@ -46,14 +46,14 @@ function Register() {
     <div className="w-full flex items-center justify-center py-8">
       <form
         onSubmit={handleRegister}
-        className="bg-white/10 backdrop-blur-xl border border-white/15 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
+        className="bg-gradient-to-br from-[#fff1f2] via-[#ffe4e6] to-[#fecdd3] border border-rose-900/10 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
       >
         <div className="text-center mb-8">
           <div className="w-14 h-14 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <span className="text-3xl">✨</span>
           </div>
 
-          <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
+          <h1 className="text-3xl font-bold  mb-2">Create Account</h1>
 
           <p className="text-gray-400 text-sm">
             jobsamadhan and discover new opportunities

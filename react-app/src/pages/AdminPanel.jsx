@@ -16,7 +16,7 @@ function AdminPanel() {
   const [arrow, setArrow] = useState(false);
   const [arr, setArr] = useState(false);
 
-  // Check admin session
+ 
   useEffect(() => {
     async function call() {
       try {
@@ -40,7 +40,6 @@ function AdminPanel() {
     call();
   }, []);
 
-  // Fetch candidate data
   useEffect(() => {
     async function user_call() {
       if (!email) return;
@@ -68,12 +67,11 @@ function AdminPanel() {
     user_call();
   }, [email]);
 
-  // Combined search and filter logic
   useEffect(() => {
     function f(){
     let data = user;
 
-    // Search filter
+  
     if (query.trim() !== "") {
       const search = query.toLowerCase().trim();
 
@@ -87,7 +85,7 @@ function AdminPanel() {
       );
     }
 
-    // Paid filter
+   
     if (paidFilter === "yes") {
       data = data.filter(
         (item) =>
@@ -102,22 +100,18 @@ function AdminPanel() {
       );
     }
 
-    // Job status filter
+  
     if (jobFilter === "yes") {
       data = data.filter(
         (item) =>
-          item.Job_Status === 1 ||
-          item.Job_Status === true ||
-          item.Job_Status === "1",
+          item.Job_Status === "Placed",
       );
     }
 
     if (jobFilter === "no") {
       data = data.filter(
         (item) =>
-          item.Job_Status === 0 ||
-          item.Job_Status === false ||
-          item.Job_Status === "0",
+          item.Job_Status ===  "Unplaced",
       );
     }
 
@@ -130,9 +124,8 @@ function AdminPanel() {
   }, [user, query, paidFilter, jobFilter]);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6 md:p-10">
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen bg-gray-100 p-6 md:p-10">
       <div className="max-w-full mx-auto">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-800">
@@ -162,7 +155,6 @@ function AdminPanel() {
           </div>
         </div>
 
-        {/* Search */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
           <label className="text-sm font-semibold text-gray-700">Search:</label>
 
@@ -179,7 +171,6 @@ function AdminPanel() {
           </p>
         </div>
 
-        {/* Candidate table */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left whitespace-nowrap">
@@ -194,7 +185,6 @@ function AdminPanel() {
                   <th className="px-5 py-4">Address</th>
                   <th className="px-5 py-4">Profession</th>
 
-                  {/* Paid filter */}
                   <th className="px-5 py-4 relative">
                     <div className="flex items-center gap-2">
                       Paid_User
@@ -244,7 +234,6 @@ function AdminPanel() {
                   <th className="px-5 py-4">Expected_Salary</th>
                   <th className="px-5 py-4">Apply_for_Post</th>
 
-                  {/* Job status filter */}
                   <th className="px-5 py-4 relative">
                     <div className="flex items-center gap-2">
                       Job_Status
@@ -352,7 +341,6 @@ function AdminPanel() {
                         </span>
                       </td>
 
-                      {/* Paid status */}
                       <td className="px-5 py-4">
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -361,9 +349,7 @@ function AdminPanel() {
                               : "bg-red-100 text-red-700"
                           }`}
                         >
-                          {item.Paid
-                            ? "YES"
-                            : "NO"}
+                          {item.Paid ? "YES" : "NO"}
                         </span>
                       </td>
 
@@ -375,7 +361,6 @@ function AdminPanel() {
                         {item.Apply_for_Post || "N/A"}
                       </td>
 
-                      {/* Job status */}
                       <td className="px-5 py-4">
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -388,13 +373,12 @@ function AdminPanel() {
                         >
                           {item.Job_Status == null
                             ? "Not Set"
-                            : item.Job_Status == 'YES'
+                            : item.Job_Status == "YES"
                               ? "Placed"
                               : "Unplaced"}
                         </span>
                       </td>
 
-                      {/* Resume */}
                       <td className="px-5 py-4 text-center">
                         {item.Resume ? (
                           <a

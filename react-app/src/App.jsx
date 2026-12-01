@@ -39,11 +39,11 @@ function App() {
 
   
 return (
-  <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col items-center justify-center px-6 py-12">
+  <div className="font-['Plus_Jakarta_Sans']  min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col items-center justify-center px-6 py-12">
     {/* Admin Link */}
     <div className="fixed top-5 right-6 z-50">
       <Link
-        className="inline-flex items-center text-lg font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300 transition-all duration-300 hover:text-blue-900 hover:decoration-blue-700"
+        className="inline-flex items-center text-lg font-semibold text-[#A67C52] underline underline-offset-4 decoration-blue-300 transition-all duration-300 hover:text-blue-900 hover:decoration-blue-700"
         to={role === "admin" ? "/AdminPanel" : "/AdminLogin"}
       >
         {role === "admin" ? "Admin Panel" : "Are you an Admin?"}
@@ -52,8 +52,8 @@ return (
 
     {/* Heading */}
     <div className="text-center mb-12">
-      <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
-        Welcome to <span className="text-blue-600">jobsamadhan</span>
+      <h1 className="font-['Plus_Jakarta_Sans'] text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
+        Welcome to <span className="text-[#D8C3A5]">jobsamadhan</span>
       </h1>
 
       <p className="text-slate-600 text-lg md:text-xl">
@@ -65,7 +65,7 @@ return (
     <div className="flex flex-col sm:flex-row gap-5 mb-10">
       <button
         onClick={() => setActiveForm("register")}
-        className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-12 py-3.5 rounded-xl shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1"
+        className="bg-[#F8FAFC] text-[#A67C52] font-semibold px-12 py-3.5 rounded-xl border border-[#D8C3A5]/50 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:bg-[#F1F5F9]"
       >
         Register
       </button>
@@ -75,7 +75,7 @@ return (
           const loggedIn = await checkSession();
           setActiveForm(loggedIn ? "logout" : "login");
         }}
-        className="bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 font-semibold px-12 py-3.5 rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1"
+        className="bg-[#A67C52] border border-blue-200  text-[#F8FAFC] font-semibold px-12 py-3.5 rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1"
       >
         Login
       </button>

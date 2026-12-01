@@ -33,21 +33,35 @@ function Logout() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-white shadow-md rounded-xl p-8 text-center">
-        <h1 className="text-2xl font-bold mb-4">Logout</h1>
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] px-5 py-12">
+      <div className="bg-white border border-slate-200/80 shadow-2xl shadow-slate-300/40 rounded-2xl p-8 md:p-10 text-center w-full max-w-md">
+        <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-rose-50 border border-rose-100">
+          <span className="text-3xl">🚪</span>
+        </div>
 
-        <p className="mb-5">Are you sure you want to logout?</p>
+        <h1 className="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight">
+          Logout
+        </h1>
+
+        <p className="text-slate-500 mb-7 leading-relaxed">
+          Are you sure you want to logout?
+        </p>
 
         <button
           onClick={handleLogout}
           disabled={loading}
-          className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 disabled:opacity-50"
+          className="bg-rose-600 text-white font-bold px-8 py-3 rounded-xl hover:bg-rose-700 shadow-lg shadow-rose-600/20 transition duration-300 disabled:opacity-50"
         >
           {loading ? "Logging out..." : "Logout"}
         </button>
 
-        {message && <p className="mt-4 text-sm">{message}</p>}
+        {message && (
+          <p className="mt-5 text-sm font-medium text-[#A67C52]">{message}</p>
+        )}
+
+        <p className="text-slate-400 text-xs mt-8">
+          CareerConnect · Your future starts here
+        </p>
       </div>
     </div>
   );
