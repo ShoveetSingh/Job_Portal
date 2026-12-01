@@ -7,8 +7,9 @@ function AdminPanel() {
 
   const [email, SetEmail] = useState("");
   const [user, SetUser] = useState([]);
-  const [query, setQuery] = useState("");
+  const [result, setResult] = useState([]);
 
+  const [query, setQuery] = useState("");
   const [paidFilter, setPaidFilter] = useState("all");
   const [jobFilter, setJobFilter] = useState("all");
 
@@ -41,11 +42,11 @@ function AdminPanel() {
 
   // Fetch candidate data
   useEffect(() => {
-    if (!email) return;
-
     async function user_call() {
+      if (!email) return;
+
       try {
-        const response = await fetch(`${apiUrl}/user_data`, {
+        const res = await fetch(`${apiUrl}/user_data`, {
           method: "POST",
           credentials: "include",
           headers: {
@@ -54,7 +55,7 @@ function AdminPanel() {
           body: JSON.stringify({ Email: email }),
         });
 
-        const user_data = await response.json();
+        const user_data = await res.json();
 
         if (user_data.data) {
           SetUser(user_data.data);
@@ -67,53 +68,66 @@ function AdminPanel() {
     user_call();
   }, [email]);
 
-  // Normalize SQL Server boolean-like values
-  function isTrue(value) {
-    return (
-      value === true ||
-      value === 1 ||
-      value === "1" ||
-      value?.toString().toLowerCase() === "true" ||
-      value?.toString().toLowerCase() === "yes"
-    );
-  }
+  // Combined search and filter logic
+  useEffect(() => {
+    function f(){
+    let data = user;
 
-  function isFalse(value) {
-    return (
-      value === false ||
-      value === 0 ||
-      value === "0" ||
-      value?.toString().toLowerCase() === "false" ||
-      value?.toString().toLowerCase() === "no"
-    );
-  }
+    // Search filter
+    if (query.trim() !== "") {
+      const search = query.toLowerCase().trim();
 
-  // Combined search and filtering
-  const filteredUsers = user.filter((item) => {
-    const search = query.toLowerCase().trim();
-
-    const matchesSearch =
-      item.Candidate_ID?.toString().toLowerCase().includes(search) ||
-      item.Email?.toLowerCase().includes(search) ||
-      item.UserName?.toLowerCase().includes(search) ||
-      item.Phone?.toString().includes(search) ||
-      item.Profession?.toLowerCase().includes(search);
+      data = data.filter(
+        (item) =>
+          item.Candidate_ID?.toString().toLowerCase().includes(search) ||
+          item.Email?.toLowerCase().includes(search) ||
+          item.UserName?.toLowerCase().includes(search) ||
+          item.Phone?.toString().includes(search) ||
+          item.Profession?.toLowerCase().includes(search),
+      );
+    }
 
     // Paid filter
-    const matchesPaid =
-      paidFilter === "all" ||
-      (paidFilter === "yes" && isTrue(item.Paid)) ||
-      (paidFilter === "no" && !isTrue(item.Paid));
+    if (paidFilter === "yes") {
+      data = data.filter(
+        (item) =>
+          item.Paid ==="YES",
+      );
+    }
+
+    if (paidFilter === "no") {
+      data = data.filter(
+        (item) =>
+          item.Paid === null,
+      );
+    }
 
     // Job status filter
-    const matchesJob =
-      jobFilter === "all" ||
-      (jobFilter === "yes" && isTrue(item.Job_Status)) ||
-      (jobFilter === "no" && isFalse(item.Job_Status)) ||
-      (jobFilter === "unset" && item.Job_Status == null);
+    if (jobFilter === "yes") {
+      data = data.filter(
+        (item) =>
+          item.Job_Status === 1 ||
+          item.Job_Status === true ||
+          item.Job_Status === "1",
+      );
+    }
 
-    return matchesSearch && matchesPaid && matchesJob;
-  });
+    if (jobFilter === "no") {
+      data = data.filter(
+        (item) =>
+          item.Job_Status === 0 ||
+          item.Job_Status === false ||
+          item.Job_Status === "0",
+      );
+    }
+
+    if (jobFilter === "unset") {
+      data = data.filter((item) => item.Job_Status == null);
+    }
+    setResult(data);
+  }
+  f();
+  }, [user, query, paidFilter, jobFilter]);
 
   return (
     <div className="min-h-screen bg-gray-100 p-6 md:p-10">
@@ -160,12 +174,12 @@ function AdminPanel() {
             className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
           />
 
-          <p className="text-sm font-semibold text-gray-400 sm:ml-auto sm:text-right">
-            Showing {filteredUsers.length} of {user.length} candidates
+          <p className="text-sm font-semibold text-gray-400 sm:ml-auto">
+            Showing {result.length} of {user.length} candidates
           </p>
         </div>
 
-        {/* Table */}
+        {/* Candidate table */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left whitespace-nowrap">
@@ -292,8 +306,8 @@ function AdminPanel() {
               </thead>
 
               <tbody className="divide-y divide-gray-100">
-                {filteredUsers.length > 0 ? (
-                  filteredUsers.map((item) => (
+                {result.length > 0 ? (
+                  result.map((item) => (
                     <tr
                       key={item.Candidate_ID}
                       className="hover:bg-blue-50 transition-colors"
@@ -304,18 +318,15 @@ function AdminPanel() {
 
                       <td className="px-5 py-4 text-gray-600">{item.Email}</td>
 
-                      {/* Email verification */}
                       <td className="px-5 py-4">
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            isTrue(item.Email_Verified)
+                            item.Email_Verified
                               ? "bg-green-100 text-green-700"
                               : "bg-red-100 text-red-700"
                           }`}
                         >
-                          {isTrue(item.Email_Verified)
-                            ? "Verified"
-                            : "Not Verified"}
+                          {item.Email_Verified ? "Verified" : "Not Verified"}
                         </span>
                       </td>
 
@@ -345,12 +356,14 @@ function AdminPanel() {
                       <td className="px-5 py-4">
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-medium ${
-                            isTrue(item.Paid)
+                            item.Paid
                               ? "bg-green-100 text-green-700"
                               : "bg-red-100 text-red-700"
                           }`}
                         >
-                          {isTrue(item.Paid) ? "YES" : "NO"}
+                          {item.Paid
+                            ? "YES"
+                            : "NO"}
                         </span>
                       </td>
 
@@ -368,14 +381,14 @@ function AdminPanel() {
                           className={`px-3 py-1 rounded-full text-xs font-semibold ${
                             item.Job_Status == null
                               ? "bg-gray-100 text-gray-600"
-                              : isTrue(item.Job_Status)
+                              : item.Job_Status
                                 ? "bg-green-100 text-green-700"
                                 : "bg-red-100 text-red-700"
                           }`}
                         >
                           {item.Job_Status == null
                             ? "Not Set"
-                            : isTrue(item.Job_Status)
+                            : item.Job_Status == 'YES'
                               ? "Placed"
                               : "Unplaced"}
                         </span>
