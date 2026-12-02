@@ -50,7 +50,7 @@ function AdminLogin() {
     <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] p-6">
       <form
         onSubmit={handleLogin}
-        className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-2xl shadow-2xl shadow-slate-300/40 w-full max-w-md"
+        className="bg-[#f1f5ef] border border-[#c5d2bf]/70 p-8 md:p-10 rounded-2xl shadow-2xl shadow-[#879b7d]/20 w-full max-w-md"
       >
         <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-[#F5EBDD] border border-[#D8C3A5]/40">
           <span className="text-3xl">🛡️</span>
