@@ -43,15 +43,12 @@ function Register() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center py-8">
+    <div className="w-full flex items-center justify-center ">
       <form
         onSubmit={handleRegister}
-        className="bg-gradient-to-br from-[#fff1f2] via-[#ffe4e6] to-[#fecdd3] border border-rose-900/10 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
+        className="bg-gradient-to-br from-[#faf7f0] via-[#eadcc8] to-[#cbb28f] border border-[#a89070]/25 p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md"
       >
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-3xl">✨</span>
-          </div>
+        <div className="text-center mb-6">
 
           <h1 className="text-3xl font-bold  mb-2">Create Account</h1>
 
@@ -60,7 +57,7 @@ function Register() {
           </p>
         </div>
 
-        <label className="block mb-2 text-gray-200 font-medium text-sm">
+        <label className="block mb-2 text-gray-500 font-medium text-sm">
           Email Address
         </label>
 
@@ -73,7 +70,7 @@ function Register() {
           className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
-        <label className="block mb-2 text-gray-200 font-medium text-sm">
+        <label className="block mb-2 text-gray-500 font-medium text-sm">
           Password
         </label>
 
@@ -89,7 +86,7 @@ function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#D8C3A5] text-white font-semibold p-3.5 rounded-xl hover:bg-[#A67C52] active:scale-[0.98] transition duration-300 shadow-lg shadow-blue-600/20 disabled:opacity-50"
+          className="w-full border border-black/20 bg-[#D8C3A5] text-white font-semibold p-3.5 rounded-xl hover:bg-[#A67C52] active:scale-[0.98] transition duration-300 shadow-lg shadow-blue-600/20 disabled:opacity-50"
         >
           {loading ? "Registering..." : "Register"}
         </button>

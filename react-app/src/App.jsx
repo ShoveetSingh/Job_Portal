@@ -39,7 +39,7 @@ function App() {
 
   
 return (
-  <div className="font-['Plus_Jakarta_Sans']  min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col items-center justify-center px-6 py-12">
+  <div className="font-['Plus_Jakarta_Sans']  min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col items-center justify-center px-6 py-8">
     {/* Admin Link */}
     <div className="fixed top-5 right-6 z-50">
       <Link
@@ -51,7 +51,7 @@ return (
     </div>
 
     {/* Heading */}
-    <div className="text-center mb-12">
+    <div className="text-center mb-10">
       <h1 className="font-['Plus_Jakarta_Sans'] text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
         Welcome to <span className="text-[#D8C3A5]">jobsamadhan</span>
       </h1>
@@ -62,10 +62,10 @@ return (
     </div>
 
     {/* Buttons */}
-    <div className="flex flex-col sm:flex-row gap-5 mb-10">
+    <div className="flex flex-col sm:flex-row gap-5 mb-6">
       <button
         onClick={() => setActiveForm("register")}
-        className="bg-[#F8FAFC] text-[#A67C52] font-semibold px-12 py-3.5 rounded-xl border border-[#D8C3A5]/50 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:bg-[#F1F5F9]"
+        className="bg-[#D8C3A5] text-gray-200 font-semibold px-12 py-2.5 rounded-xl border border-[#D8C3A5]/50 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:bg-[#A67C52] "
       >
         Register
       </button>

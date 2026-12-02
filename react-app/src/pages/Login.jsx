@@ -47,24 +47,26 @@ function Login() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center py-8">
+    <div className="w-full flex items-center justify-center py-2">
       <form
         onSubmit={handleLogin}
         className="bg-gradient-to-br from-[#ffffff] via-[#fff7ed] to-[#ffedd5] border border-orange-900/10 p-8 md:p-10 rounded-2xl shadow-xl w-full max-w-md"
       >
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div className="text-center mb-6">
+          {/* <div className="w-10 h-10 bg-blue-600/20 border border-blue-400/30 rounded-2xl flex items-center justify-center mx-auto mb-2">
             <span className="text-3xl">👤</span>
-          </div>
+          </div> */}
 
-          <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
+          <h1 className="text-3xl font-bold text-gray-400 mb-2">
+            Welcome Back
+          </h1>
 
           <p className="text-gray-400 text-sm">
             Login to continue your career journey
           </p>
         </div>
 
-        <label className="block mb-2 text-gray-200 font-medium text-sm">
+        <label className="block mb-2 text-gray-500 font-medium text-sm">
           Email Address
         </label>
 
@@ -74,10 +76,10 @@ function Login() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full  border border-slate-600 text-white placeholder-gray-500 p-2 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
-        <label className="block mb-2 text-gray-200 font-medium text-sm">
+        <label className="block mb-2 text-gray-500 font-medium text-sm">
           Password
         </label>
 
@@ -87,7 +89,7 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full  border border-slate-600 text-gray-500 placeholder-gray-500 p-2 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
         <button

@@ -98,7 +98,7 @@ async def create_user(user:Registration,db:Session=Depends(get_db)):
             subject='Congratulations user you have successfully registered.',
             recipients=[user.Email],
             body='<h1>Your password is '+user.password+
-                 ' and user id is '+response[0][0]+
+                 ' and user email is '+user.Email+
                  'plz click on this link to verify ur email.'
                  +verification_link +'</h1>',
             subtype=MessageType.html
