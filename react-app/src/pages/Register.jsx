@@ -89,7 +89,7 @@ function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white font-semibold p-3.5 rounded-xl hover:bg-blue-500 active:scale-[0.98] transition duration-300 shadow-lg shadow-blue-600/20 disabled:opacity-50"
+          className="w-full bg-[#D8C3A5] text-white font-semibold p-3.5 rounded-xl hover:bg-[#A67C52] active:scale-[0.98] transition duration-300 shadow-lg shadow-blue-600/20 disabled:opacity-50"
         >
           {loading ? "Registering..." : "Register"}
         </button>

@@ -132,7 +132,7 @@ function AdminPanel() {
               Candidate Management
             </h1>
 
-            <p className="text-gray-500 mt-1">
+            <p className="text-[#A67C52] mt-1">
               Manage and view registered candidates.
             </p>
           </div>
@@ -141,7 +141,7 @@ function AdminPanel() {
             <div className="bg-white shadow-sm border rounded-xl px-6 py-4">
               <p className="text-sm text-gray-500">Total Candidates</p>
 
-              <h2 className="text-3xl font-bold text-blue-600">
+              <h2 className="text-3xl font-bold text-[#A67C52]">
                 {user.length}
               </h2>
             </div>
@@ -163,7 +163,7 @@ function AdminPanel() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             type="text"
-            className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+            className="w-full max-w-md px-4 py-2 border border-[#A67C52] rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
           />
 
           <p className="text-sm font-semibold text-gray-400 sm:ml-auto">

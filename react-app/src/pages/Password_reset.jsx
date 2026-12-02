@@ -86,7 +86,7 @@ function Password_reset() {
         )}
 
         <p className="text-center text-slate-400 text-xs mt-8">
-          CareerConnect · Your future starts here
+          jobsamadhan · Your future starts here
         </p>
       </div>
     </div>

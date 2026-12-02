@@ -118,7 +118,7 @@ function Update() {
                   Update Profile
                 </h1>
 
-                <p className="text-blue-600 text-sm mt-2">
+                <p className="text-[#A67C52] text-sm mt-2">
                   Keep your candidate information up to date.
                 </p>
               </div>
