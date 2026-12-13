@@ -67,7 +67,7 @@ function Register() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full  border border-slate-600  placeholder-gray-500 p-3.5 rounded-xl mb-5 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
         <label className="block mb-2 text-gray-500 font-medium text-sm">
@@ -80,7 +80,7 @@ function Register() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Create a password"
           required
-          className="w-full bg-slate-900/70 border border-slate-600 text-white placeholder-gray-500 p-3.5 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+          className="w-full  border border-slate-600  placeholder-gray-500 p-3.5 rounded-xl mb-6 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
         />
 
         <button

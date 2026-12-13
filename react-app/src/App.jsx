@@ -7,10 +7,11 @@ import { Link } from "react-router-dom";
 function App() {
   const [activeForm, setActiveForm] = useState("");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const url=import.meta.env.VITE_API_URL;
   const [role, setRole] = useState("");
   useEffect(()=>{
    async function admin(){
-          const response = await fetch("http://localhost:8000/check-session", {
+          const response = await fetch(`${url}/check-session`, {
             method: "GET",
             credentials: "include",
           });
@@ -23,7 +24,7 @@ function App() {
   },[])
   async function checkSession() {
     try {
-      const response = await fetch("http://localhost:8000/check-session", {
+      const response = await fetch(`${url}/check-session`, {
         method: "GET",
         credentials: "include",
       });
