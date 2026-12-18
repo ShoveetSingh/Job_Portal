@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
 function Password_reset() {
   const [Email, setEmail] = useState("");
@@ -38,8 +40,22 @@ function Password_reset() {
     }
   }
 
-  return (
-    <div className="font-['Plus_Jakarta_Sans'] min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] flex items-center justify-center px-5 py-12">
+ 
+  
+return (
+  <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] flex flex-col">
+    <nav className="w-full px-6 md:px-10 py-6">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#A67C52] transition-colors"
+      >
+        <span>←</span>
+        Back to Home
+      </Link>
+    </nav>
+
+    {/* Main Content */}
+    <main className="flex-1 w-full flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-5">
@@ -89,8 +105,13 @@ function Password_reset() {
           jobsamadhan · Your future starts here
         </p>
       </div>
-    </div>
-  );
+    </main>
+
+    {/* Full Width Footer */}
+    <Footer />
+  </div>
+);
+
 }
 
 export default Password_reset;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Footer from "../components/Footer";
 
 
 function AdminLogin() {
@@ -46,8 +47,11 @@ function AdminLogin() {
     }
   };
 
-  return (
-    <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] p-6">
+
+return (
+  <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full flex flex-col bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5]">
+    {/* Main Login Section */}
+    <main className="flex-1 w-full flex items-center justify-center p-6">
       <form
         onSubmit={handleLogin}
         className="bg-[#f1f5ef] border border-[#c5d2bf]/70 p-8 md:p-10 rounded-2xl shadow-2xl shadow-[#879b7d]/20 w-full max-w-md"
@@ -106,8 +110,13 @@ function AdminLogin() {
           Secure Administration Access
         </p>
       </form>
-    </div>
-  );
+    </main>
+
+    {/* Full Width Footer */}
+    <Footer />
+  </div>
+);
+
 }
 
 export default AdminLogin;

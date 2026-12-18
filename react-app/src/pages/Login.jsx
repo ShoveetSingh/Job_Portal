@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Update from "./Update";
+import { Link } from "react-router-dom";
 
 function Login() {
    const nav=useNavigate();
@@ -107,6 +108,15 @@ function Login() {
         <p className="text-center text-gray-500 text-xs mt-8">
           jobsamadhan · Your future starts here
         </p>
+
+        <div className="text-center mt-5">
+          <Link
+            to="/reset"
+            className="text-sm font-semibold text-[#A67C52] hover:text-[#8F6843] underline underline-offset-4 transition-colors duration-200"
+          >
+            Forgot password?
+          </Link>
+        </div>
       </form>
     </div>
   );

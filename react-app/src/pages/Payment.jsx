@@ -1,5 +1,6 @@
 import Profile from "../components/Profile";
-
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 function Payment() {
   const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -48,10 +49,23 @@ function Payment() {
   };
 
   return (
-    <div>
+    <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full flex flex-col bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5]">
+      {/* Profile */}
       <Profile />
 
-      <div className="font-['Plus_Jakarta_Sans'] min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] flex items-center justify-center px-5 py-12">
+      {/* Navigation */}
+      <nav className="w-full px-6 md:px-10 py-4">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#A67C52] transition-colors"
+        >
+          <span>←</span>
+          Back to Home
+        </Link>
+      </nav>
+
+      {/* Payment Content */}
+      <main className="flex-1 w-full flex items-center justify-center px-5 py-8">
         <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10 text-center">
           <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <span className="text-3xl">💳</span>
@@ -91,10 +105,13 @@ function Payment() {
           </div>
 
           <p className="text-slate-400 text-xs mt-6">
-            CareerConnect · Your future starts here
+            JobSamadhan · Your future starts here
           </p>
         </div>
-      </div>
+      </main>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

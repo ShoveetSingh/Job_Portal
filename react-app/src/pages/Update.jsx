@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Profile from "../components/Profile";
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
 function Update() {
   const [form, setForm] = useState({
@@ -103,7 +105,35 @@ function Update() {
   return (
     <div>
       <Profile />
+      <nav className="w-full flex justify-end items-center gap-7 px-32 py-5 flex-wrap">
+        <Link
+          to="/"
+          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+        >
+          Home
+        </Link>
 
+        <Link
+          to="/Jobs"
+          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+        >
+          Jobs
+        </Link>
+
+        <Link
+          to="/UpdateProfile"
+          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+        >
+          Update-Profile
+        </Link>
+
+        <Link
+          to
+          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+        >
+          My Applications
+        </Link>
+      </nav>
       <div className="font-['Plus_Jakarta_Sans']   min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 px-4 py-12">
         <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl shadow-blue-900/5 border border-slate-200 overflow-hidden">
           {/* Header */}
@@ -313,6 +343,7 @@ function Update() {
           </form>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
