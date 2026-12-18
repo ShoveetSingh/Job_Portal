@@ -45,42 +45,59 @@ function App() {
 
   return (
     <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col">
-      {/* Navbar */}
-      <nav className="w-full flex justify-end items-center gap-7 px-8 py-5 flex-wrap">
-        <Link
-          to="/"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Home
-        </Link>
+      <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm">
+        <div className="w-full px-8 py-3 flex items-center justify-between">
+          {/* Logo + Brand Name */}
+          <div className="flex items-center gap-3">
+            <img
+              src="/web.png"
+              alt="JobSamadhan Logo"
+              className="h-14 w-14 object-contain"
+            />
 
-        <Link
-          to="/Jobs"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Jobs
-        </Link>
+            <h1 className="text-2xl font-bold text-[#172033]">
+              Job<span className="text-[#A67C52]">Samadhan</span>
+            </h1>
+          </div>
 
-        <Link
-          to="/UpdateProfile"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Update-Profile
-        </Link>
+          {/* Navigation Links */}
+          <div className="flex items-center gap-10">
+            <Link
+              to="/"
+              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+            >
+              Home
+            </Link>
 
-        <Link
-          to
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          My Applications
-        </Link>
+            <Link
+              to="/jobs"
+              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+            >
+              Jobs
+            </Link>
 
-        <Link
-          to={role === "admin" ? "/AdminPanel" : "/AdminLogin"}
-          className="text-base font-semibold text-[#A67C52] hover:text-blue-900 transition-colors"
-        >
-          {role === "admin" ? "Admin Panel" : "Are you an Admin?"}
-        </Link>
+            <Link
+              to="/UpdateProfile"
+              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+            >
+              Update-Profile
+            </Link>
+
+            <Link
+              to="/applications"
+              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+            >
+              My Applications
+            </Link>
+
+            <Link
+              to="/AdminLogin"
+              className="text-md font-semibold text-[#A67C52] hover:text-[#8F6843]"
+            >
+              Are you an Admin?
+            </Link>
+          </div>
+        </div>
       </nav>
 
       {/* Main Content */}

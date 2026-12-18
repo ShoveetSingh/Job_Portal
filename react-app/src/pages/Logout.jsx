@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 
 function Logout() {
   const [message, setMessage] = useState("");
@@ -36,7 +37,7 @@ function Logout() {
     <div className="font-['Plus_Jakarta_Sans'] min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5] px-5 py-12">
       <div className="bg-white border border-slate-200/80 shadow-2xl shadow-slate-300/40 rounded-2xl p-8 md:p-10 text-center w-full max-w-md">
         <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-rose-50 border border-rose-100">
-          <span className="text-3xl">🚪</span>
+          <LogOut size={22} strokeWidth={1.8} className="text-[#A67C52]" />
         </div>
 
         <h1 className="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight">

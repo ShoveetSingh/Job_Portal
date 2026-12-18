@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
-
+import { ShieldCheck } from "lucide-react";
 
 function AdminLogin() {
   const [Email, setEmail] = useState("");
@@ -57,7 +57,7 @@ return (
         className="bg-[#f1f5ef] border border-[#c5d2bf]/70 p-8 md:p-10 rounded-2xl shadow-2xl shadow-[#879b7d]/20 w-full max-w-md"
       >
         <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-[#F5EBDD] border border-[#D8C3A5]/40">
-          <span className="text-3xl">🛡️</span>
+          <ShieldCheck size={22} strokeWidth={1.8} className="text-[#A67C52]" />
         </div>
 
         <h1 className="text-2xl font-extrabold mb-2 text-center text-slate-900 tracking-tight">

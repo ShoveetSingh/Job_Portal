@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Profile from "../components/Profile";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
+import { UserRound,FileText,ClipboardList } from "lucide-react";
 
 function Update() {
   const [form, setForm] = useState({
@@ -104,35 +105,57 @@ function Update() {
 
   return (
     <div>
-      <Profile />
-      <nav className="w-full flex justify-end items-center gap-7 px-32 py-5 flex-wrap">
-        <Link
-          to="/"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Home
-        </Link>
+      <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm">
+        <div className="w-full px-8 py-3 flex items-center justify-between">
+          {/* Logo + Brand Name */}
+          <div className="flex items-center gap-3">
+            <img
+              src="/web.png"
+              alt="JobSamadhan Logo"
+              className="h-14 w-14 object-contain"
+            />
 
-        <Link
-          to="/Jobs"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Jobs
-        </Link>
+            <h1 className="text-2xl font-bold text-[#172033]">
+              Job<span className="text-[#A67C52]">Samadhan</span>
+            </h1>
+          </div>
 
-        <Link
-          to="/UpdateProfile"
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          Update-Profile
-        </Link>
+          {/* Navigation Links */}
+          <div className="flex items-center gap-10 ml-42">
+            <Link
+              to="/"
+              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+            >
+              Home
+            </Link>
 
-        <Link
-          to
-          className="text-base font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
-        >
-          My Applications
-        </Link>
+            <Link
+              to="/jobs"
+              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+            >
+              Jobs
+            </Link>
+
+            <Link
+              to="/UpdateProfile"
+              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+            >
+              Update-Profile
+            </Link>
+
+            <Link
+              to="/applications"
+              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+            >
+              My Applications
+            </Link>
+          </div>
+
+          {/* Profile - Extreme Right */}
+          <div className="ml-6 flex  items-center">
+            <Profile />
+          </div>
+        </div>
       </nav>
       <div className="font-['Plus_Jakarta_Sans']   min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 px-4 py-12">
         <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl shadow-blue-900/5 border border-slate-200 overflow-hidden">
@@ -140,7 +163,11 @@ function Update() {
           <div className="bg-blue-50 border-b border-blue-100 px-8 py-8">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 bg-blue-100 border border-blue-200 rounded-2xl flex items-center justify-center">
-                <span className="text-3xl">👤</span>
+                <UserRound
+                  size={22}
+                  strokeWidth={1.8}
+                  className="text-[#A67C52]"
+                />
               </div>
 
               <div>
@@ -162,7 +189,12 @@ function Update() {
             {/* Personal Information */}
             <div>
               <h2 className="text-xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
-                <span>📋</span> Personal Information
+                <ClipboardList
+                  size={22}
+                  strokeWidth={1.8}
+                  className="text-[#A67C52]"
+                />
+                Personal Information
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -285,7 +317,12 @@ function Update() {
             {/* Documents */}
             <div>
               <h2 className="text-xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
-                <span>📁</span> Documents & Profile Photo
+                <FileText
+                  size={22}
+                  strokeWidth={1.8}
+                  className="text-[#A67C52]"
+                />
+                Documents & Profile Photo
               </h2>
 
               <div className="space-y-5">

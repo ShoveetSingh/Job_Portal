@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Footer from "../components/Footer";
+import { KeyRound } from "lucide-react";
 
 function Update_password() {
   const [searchParams] = useSearchParams();
@@ -49,7 +50,11 @@ function Update_password() {
         <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10">
           <div className="text-center mb-8">
             <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-5">
-              <span className="text-3xl">🔐</span>
+              <KeyRound
+                size={22}
+                strokeWidth={1.8}
+                className="text-[#A67C52]"
+              />
             </div>
 
             <h2 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
@@ -101,8 +106,8 @@ function Update_password() {
             CareerConnect · Your future starts here
           </p>
         </div>
-        </div>
-        <Footer />
+      </div>
+      <Footer />
     </div>
   );
 }
