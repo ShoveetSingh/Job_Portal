@@ -4,6 +4,7 @@ import Logout from "./pages/Logout";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "./components/Footer";
+import { Briefcase, Target, User,Clipboard } from "lucide-react";
 
 function App() {
   const [activeForm, setActiveForm] = useState("");
@@ -99,17 +100,17 @@ function App() {
           </div>
         </div>
       </nav>
-
-      {/* Main Content */}
-      <main className="flex-1 w-full flex flex-col items-center justify-center px-6 py-12">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <h1 className="font-['Plus_Jakarta_Sans'] text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
-            Welcome to <span className="text-[#D8C3A5]">jobsamadhan</span>
+      <main className="flex-1 w-full flex flex-col items-center px-6 py-16">
+        <div className="text-center mb-10 max-w-4xl">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
+            Find the Right Job.{" "}
+            <span className="text-[#A67C52]">Build Future.</span>
           </h1>
 
-          <p className="text-slate-600 text-lg md:text-xl">
-            Discover opportunities. Build your future.
+          <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
+            Discover employment opportunities across industries, connect your
+            skills with the right positions, and take the next step towards a
+            successful career with JobSamadhan.
           </p>
         </div>
 
@@ -140,12 +141,139 @@ function App() {
           {activeForm === "logout" && <Logout />}
         </div>
 
-        {/* Tagline */}
-        <p className="text-slate-500 text-sm mt-12 text-center">
+        {/* Why Choose JobSamadhan */}
+        <section className="w-full max-w-6xl mt-24">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              Why Choose <span className="text-[#A67C52]">JobSamadhan?</span>
+            </h2>
+            <p className="text-slate-600 text-lg">
+              Everything you need to take the next step in your career.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon:<Briefcase/>,
+                title: "Explore Opportunities",
+                description:
+                  "Discover job openings across different industries and professional fields.",
+              },
+              {
+                icon:<Target/>,
+                title: "Find Suitable Jobs",
+                description:
+                  "Explore positions that align with your qualifications, skills and interests.",
+              },
+              {
+                icon: <User/>,
+                title: "Manage Your Profile",
+                description:
+                  "Maintain your professional information and keep your profile up to date.",
+              },
+              {
+                icon: <Clipboard/>,
+                title: "Apply with Ease",
+                description:
+                  "Review job details and submit applications through a convenient platform.",
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+              >
+                <div className="text-3xl mb-5">{item.icon}</div>
+                <h3 className="text-lg font-bold text-slate-800 mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-7">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section className="w-full max-w-6xl mt-24">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              How It <span className="text-[#A67C52]">Works</span>
+            </h2>
+            <p className="text-slate-600 text-lg">
+              Start your job search in four simple steps.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                number: "01",
+                title: "Create Your Account",
+                description: "Register and set up your professional profile.",
+              },
+              {
+                number: "02",
+                title: "Explore Jobs",
+                description:
+                  "Browse available vacancies and discover suitable opportunities.",
+              },
+              {
+                number: "03",
+                title: "Apply for Jobs",
+                description:
+                  "Choose the right position and submit your application.",
+              },
+              {
+                number: "04",
+                title: "Move Forward",
+                description:
+                  "Take the next step towards achieving your career goals.",
+              },
+            ].map((step, index) => (
+              <div key={index} className="text-center">
+                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#D8C3A5] text-white flex items-center justify-center text-xl font-bold">
+                  {step.number}
+                </div>
+
+                <h3 className="font-bold text-slate-800 text-lg mb-3">
+                  {step.title}
+                </h3>
+
+                <p className="text-slate-600 text-sm leading-7">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Final Call to Action */}
+        <section className="w-full max-w-5xl mt-24 mb-10 bg-[#172033] rounded-3xl px-8 py-14 text-center shadow-xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+            Your Next Opportunity Starts Here.
+          </h2>
+
+          <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-8">
+            Whether you are a fresher starting your career or an experienced
+            professional seeking new opportunities, take the first step with
+            JobSamadhan.
+          </p>
+
+          <button
+            onClick={() => setActiveForm("register")}
+            className="bg-[#D8C3A5] hover:bg-[#A67C52] text-white font-semibold px-10 py-3.5 rounded-xl transition-all duration-300"
+          >
+            Get Started
+          </button>
+        </section>
+
+        <p className="text-slate-500 text-sm mt-6 text-center">
           Your next opportunity starts here.
         </p>
       </main>
-
+      ```
       {/* Full Width Footer */}
       <Footer />
     </div>

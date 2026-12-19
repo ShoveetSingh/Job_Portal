@@ -115,7 +115,7 @@ function Update() {
               className="h-14 w-14 object-contain"
             />
 
-            <h1 className="text-2xl font-bold text-[#172033]">
+            <h1 className="text-2xl font-semibold text-[#172033]">
               Job<span className="text-[#A67C52]">Samadhan</span>
             </h1>
           </div>
@@ -124,28 +124,28 @@ function Update() {
           <div className="flex items-center gap-10 ml-42">
             <Link
               to="/"
-              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+              className="text-lg font-medium text-slate-700 hover:text-[#A67C52]"
             >
               Home
             </Link>
 
             <Link
               to="/jobs"
-              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+              className="text-lg font-medium text-slate-700 hover:text-[#A67C52]"
             >
               Jobs
             </Link>
 
             <Link
               to="/UpdateProfile"
-              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+              className="text-lg font-medium text-slate-700 hover:text-[#A67C52]"
             >
               Update-Profile
             </Link>
 
             <Link
               to="/applications"
-              className="text-md font-semibold text-slate-500 hover:text-[#A67C52]"
+              className="text-lg font-medium text-slate-700 hover:text-[#A67C52]"
             >
               My Applications
             </Link>
