@@ -28,7 +28,7 @@ app.mount("/uploads/Photos", StaticFiles(directory='uploads/Photos'), name="uplo
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173",'https://jobsamadhan.in'],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

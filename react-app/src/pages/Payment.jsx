@@ -1,9 +1,12 @@
+import { useState } from "react";
 import Profile from "../components/Profile";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
-import { CreditCard } from "lucide-react";
+import { CreditCard, Menu, X } from "lucide-react";
+
 function Payment() {
   const apiUrl = import.meta.env.VITE_API_URL;
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const pay = async () => {
     try {
@@ -11,6 +14,10 @@ function Payment() {
         method: "POST",
         credentials: "include",
       });
+
+      if (!res.ok) {
+        throw new Error("Unable to create payment order.");
+      }
 
       const order = await res.json();
 
@@ -49,84 +56,105 @@ function Payment() {
     }
   };
 
+  const navLinks = [
+    { to: "/", label: "Home" },
+    { to: "/jobs", label: "Jobs" },
+    { to: "/UpdateProfile", label: "Update-Profile" },
+    { to: "/applications", label: "My Applications" },
+  ];
+
   return (
     <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full flex flex-col bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E8EEF5]">
+      {/* Responsive Navbar */}
       <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="w-full px-8 py-3 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-8 py-3 flex items-center justify-between">
           {/* Logo + Brand Name */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <img
               src="/web.png"
               alt="JobSamadhan Logo"
-              className="h-14 w-14 object-contain"
+              className="h-11 w-11 sm:h-14 sm:w-14 object-contain"
             />
 
-            <h1 className="text-2xl font-bold text-[#172033]">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#172033]">
               Job<span className="text-[#A67C52]">Samadhan</span>
             </h1>
           </div>
 
-          {/* Navigation Links */}
-          <div className="flex items-center gap-10">
-            <Link
-              to="/"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Home
-            </Link>
-
-            <Link
-              to="/jobs"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Jobs
-            </Link>
-
-            <Link
-              to="/UpdateProfile"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Update-Profile
-            </Link>
-
-            <Link
-              to="/applications"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              My Applications
-            </Link>
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-md font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Profile - Extreme Right */}
-          <div className="ml-6 flex items-center">
-            <Profile />
+          {/* Profile + Mobile Menu */}
+          <div className="flex items-center gap-2  sm:gap-4">
+            <div className="flex items-center ">
+              <Profile />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="lg:hidden p-2 text-slate-700 hover:text-[#A67C52]"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={25} /> : <Menu size={25} />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-5 py-4 flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className="text-md font-semibold text-slate-700 hover:text-[#A67C52] transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* Payment Content */}
-      <main className="flex-1 w-full flex items-center justify-center px-5 py-8">
-        <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-8 md:p-10 text-center">
-          <div className="w-16 h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-6">
+      <main className="flex-1 w-full flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl shadow-slate-300/40 p-6 sm:p-8 md:p-10 text-center">
+          {/* Payment Icon */}
+          <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F5EBDD] border border-[#D8C3A5]/40 rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6">
             <CreditCard
-              size={32}
+              size={30}
               strokeWidth={1.8}
               className="text-[#A67C52]"
             />
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
             Complete Your Payment
           </h1>
 
-          <p className="text-slate-500 text-sm leading-relaxed mb-8">
+          <p className="text-slate-500 text-sm sm:text-base leading-relaxed mb-7 sm:mb-8">
             Unlock profile updates and resume uploads by completing your
             one-time payment.
           </p>
 
-          <div className="bg-[#FAF7F2] border border-[#D8C3A5]/40 rounded-xl p-6 mb-8">
+          {/* Payment Amount */}
+          <div className="bg-[#FAF7F2] border border-[#D8C3A5]/40 rounded-xl p-5 sm:p-6 mb-7 sm:mb-8">
             <p className="text-slate-500 text-sm mb-2">One-time Payment</p>
 
-            <h2 className="text-5xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
               ₹499
             </h2>
 
@@ -135,14 +163,16 @@ function Payment() {
             </p>
           </div>
 
+          {/* Payment Button */}
           <button
             onClick={pay}
-            className="w-full bg-[#A67C52] hover:bg-[#8F6843] text-white font-bold py-4 rounded-xl shadow-lg shadow-[#A67C52]/20 transition duration-300 hover:-translate-y-0.5"
+            className="w-full bg-[#A67C52] hover:bg-[#8F6843] text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 px-4 rounded-xl shadow-lg shadow-[#A67C52]/20 transition duration-300 hover:-translate-y-0.5"
           >
             Proceed to Pay ₹499
           </button>
 
-          <div className="flex items-center justify-center gap-2 mt-6 text-slate-400 text-xs">
+          {/* Security Information */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6 text-slate-400 text-xs">
             <span>🔒</span>
             <p>Secure payment powered by Razorpay</p>
           </div>

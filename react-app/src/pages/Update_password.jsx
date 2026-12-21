@@ -62,7 +62,11 @@ function Update_password() {
             </h2>
 
             <p className="text-slate-500 text-sm leading-relaxed">
-              Create a new password to secure your CareerConnect account.
+              Create a new password to secure your JobSamadhan account.
+            </p>
+
+            <p className="text-red-500 py-2 font-semibold text-sm leading-relaxed">
+              Link valid till 15 minutes.
             </p>
           </div>
 
@@ -103,7 +107,7 @@ function Update_password() {
           )}
 
           <p className="text-center text-slate-400 text-xs mt-8">
-            CareerConnect · Your future starts here
+            JobSamadhan · Your future starts here
           </p>
         </div>
       </div>

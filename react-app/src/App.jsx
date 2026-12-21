@@ -4,11 +4,13 @@ import Logout from "./pages/Logout";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "./components/Footer";
-import { Briefcase, Target, User,Clipboard } from "lucide-react";
+import { Briefcase, Target, User, Clipboard, Menu, X } from "lucide-react";
 
 function App() {
   const [activeForm, setActiveForm] = useState("");
   const [role, setRole] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const url = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
@@ -44,63 +46,85 @@ function App() {
     }
   }
 
+  const navLinks = [
+    { to: "/", label: "Home" },
+    { to: "/jobs", label: "Jobs" },
+    { to: "/UpdateProfile", label: "Update-Profile" },
+    { to: "/applications", label: "My Applications" },
+    { to: "/AdminLogin", label: "Are you an Admin?", admin: true },
+  ];
+
   return (
     <div className="font-['Plus_Jakarta_Sans'] min-h-screen w-full bg-gradient-to-br from-sky-50 via-white to-blue-100 flex flex-col">
+      {/* Responsive Navbar */}
       <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="w-full px-8 py-3 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-8 py-3 flex items-center justify-between">
           {/* Logo + Brand Name */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <img
               src="/web.png"
               alt="JobSamadhan Logo"
-              className="h-14 w-14 object-contain"
+              className="h-11 w-11 sm:h-14 sm:w-14 object-contain"
             />
 
-            <h1 className="text-2xl font-bold text-[#172033]">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#172033]">
               Job<span className="text-[#A67C52]">Samadhan</span>
             </h1>
           </div>
 
-          {/* Navigation Links */}
-          <div className="flex items-center gap-10">
-            <Link
-              to="/"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Home
-            </Link>
-
-            <Link
-              to="/jobs"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Jobs
-            </Link>
-
-            <Link
-              to="/UpdateProfile"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              Update-Profile
-            </Link>
-
-            <Link
-              to="/applications"
-              className="text-md font-semibold text-slate-700 hover:text-[#A67C52]"
-            >
-              My Applications
-            </Link>
-
-            <Link
-              to="/AdminLogin"
-              className="text-md font-semibold text-[#A67C52] hover:text-[#8F6843]"
-            >
-              Are you an Admin?
-            </Link>
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={
+                  link.admin
+                    ? "text-md font-semibold text-[#A67C52] hover:text-[#8F6843]"
+                    : "text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+                }
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 text-slate-700 hover:text-[#A67C52]"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
+
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-5 py-4 flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className={
+                  link.admin
+                    ? "text-md font-semibold text-[#A67C52] hover:text-[#8F6843]"
+                    : "text-md font-semibold text-slate-700 hover:text-[#A67C52]"
+                }
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
+
+      {/* Main Content */}
       <main className="flex-1 w-full flex flex-col items-center px-6 py-16">
+        {/* Hero Section */}
         <div className="text-center mb-10 max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-5">
             Find the Right Job.{" "}
@@ -147,6 +171,7 @@ function App() {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
               Why Choose <span className="text-[#A67C52]">JobSamadhan?</span>
             </h2>
+
             <p className="text-slate-600 text-lg">
               Everything you need to take the next step in your career.
             </p>
@@ -155,25 +180,25 @@ function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                icon:<Briefcase/>,
+                icon: <Briefcase />,
                 title: "Explore Opportunities",
                 description:
                   "Discover job openings across different industries and professional fields.",
               },
               {
-                icon:<Target/>,
+                icon: <Target />,
                 title: "Find Suitable Jobs",
                 description:
                   "Explore positions that align with your qualifications, skills and interests.",
               },
               {
-                icon: <User/>,
+                icon: <User />,
                 title: "Manage Your Profile",
                 description:
                   "Maintain your professional information and keep your profile up to date.",
               },
               {
-                icon: <Clipboard/>,
+                icon: <Clipboard />,
                 title: "Apply with Ease",
                 description:
                   "Review job details and submit applications through a convenient platform.",
@@ -184,9 +209,11 @@ function App() {
                 className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <div className="text-3xl mb-5">{item.icon}</div>
+
                 <h3 className="text-lg font-bold text-slate-800 mb-3">
                   {item.title}
                 </h3>
+
                 <p className="text-slate-600 text-sm leading-7">
                   {item.description}
                 </p>
@@ -201,6 +228,7 @@ function App() {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
               How It <span className="text-[#A67C52]">Works</span>
             </h2>
+
             <p className="text-slate-600 text-lg">
               Start your job search in four simple steps.
             </p>
@@ -273,7 +301,7 @@ function App() {
           Your next opportunity starts here.
         </p>
       </main>
-      ```
+
       {/* Full Width Footer */}
       <Footer />
     </div>
